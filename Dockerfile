@@ -1,4 +1,4 @@
-FROM lfenergy/flexmeasures:v1.0.0
+FROM lfenergy/flexmeasures:v1.2.0
 
 COPY --from=ghcr.io/astral-sh/uv:0.10-python3.12-trixie-slim /usr/local/bin/uv /usr/local/bin/uv
 
