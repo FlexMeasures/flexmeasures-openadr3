@@ -172,13 +172,13 @@ To verify from the worker logs:
 docker compose logs worker | tail -20
 ```
 
-Look for a line like:
+Look for the fetch job finishing on the `ingestion` queue:
 
 ```
-Fetched DR events for VEN 'demo-ven' … stored 192 beliefs.
+INFO: Worker flexmeasures-worker-1: ingestion: Job OK (<job id>)
 ```
 
-(192 = 96 import + 96 export intervals stored across both sensors.)
+`trigger_fetch.py` prints what that job recorded: 96 beliefs on each of the import and export sensors.
 
 ---
 
