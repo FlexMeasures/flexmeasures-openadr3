@@ -83,10 +83,12 @@ services:
       LOGGING_LEVEL: INFO
     volumes:
       # A place for config and plugin code, and custom requirements.txt
-      # The 1st mount point is for running the FlexMeasures CLI, the 2nd for gunicorn
+      # The 1st mount point is for running the FlexMeasures CLI, the 2nd for gunicorn,
+      # the 3rd for FlexMeasures run from the venv (as it is once the plugin is installed)
       # We use :rw so flexmeasures CLI commands can write log files
       - ./flexmeasures-instance/:/usr/var/flexmeasures-instance/:rw
       - ./flexmeasures-instance/:/app/instance/:rw
+      - ./flexmeasures-instance/:/app/.venv/var/flexmeasures-instance/:rw
     entrypoint: ["/bin/sh", "-c"]
     command:
     - |
@@ -128,6 +130,7 @@ services:
       # a place for config and plugin code, and custom requirements.txt
       - ./flexmeasures-instance/:/usr/var/flexmeasures-instance/:rw
       - ./flexmeasures-instance/:/app/instance/:rw
+      - ./flexmeasures-instance/:/app/.venv/var/flexmeasures-instance/:rw
     entrypoint: ["/bin/sh", "-c"]
     command:
     - |
@@ -165,6 +168,7 @@ services:
       # a place for config and plugin code, and custom requirements.txt
       - ./flexmeasures-instance/:/usr/var/flexmeasures-instance/:rw
       - ./flexmeasures-instance/:/app/instance/:rw
+      - ./flexmeasures-instance/:/app/.venv/var/flexmeasures-instance/:rw
     entrypoint: ["/bin/sh", "-c"]
     command:
     - |

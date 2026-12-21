@@ -117,6 +117,7 @@ services:
       # bind-mount this same host folder.
       - ./fm-walkthrough-instance:/usr/var/flexmeasures-instance:rw
       - ./fm-walkthrough-instance:/app/instance:rw
+      - ./fm-walkthrough-instance:/app/.venv/var/flexmeasures-instance:rw
       - ./python:/walkthrough/python:ro
       # seed_assets.py imports the shared constants from /walkthrough/python, so both
       # folders must be mounted for it to run.
@@ -161,6 +162,7 @@ services:
     volumes:
       - ./fm-walkthrough-instance:/usr/var/flexmeasures-instance:rw
       - ./fm-walkthrough-instance:/app/instance:rw
+      - ./fm-walkthrough-instance:/app/.venv/var/flexmeasures-instance:rw
       - ./python:/walkthrough/python:ro
       - ./flexmeasures:/walkthrough/flexmeasures:ro
     entrypoint: ["/bin/sh", "-c"]
@@ -197,6 +199,7 @@ services:
     volumes:
       - ./fm-walkthrough-instance:/usr/var/flexmeasures-instance:rw
       - ./fm-walkthrough-instance:/app/instance:rw
+      - ./fm-walkthrough-instance:/app/.venv/var/flexmeasures-instance:rw
     entrypoint: ["/bin/sh", "-c"]
     command:
       # Scheduling jobs land on their own `scheduling` queue, which the `worker` service
@@ -239,6 +242,7 @@ services:
     volumes:
       - ./fm-walkthrough-instance:/usr/var/flexmeasures-instance:rw
       - ./fm-walkthrough-instance:/app/instance:rw
+      - ./fm-walkthrough-instance:/app/.venv/var/flexmeasures-instance:rw
     entrypoint: ["/bin/sh", "-c"]
     command:
       # Dispatches every automation that is due, once a minute; FlexMeasures claims each
