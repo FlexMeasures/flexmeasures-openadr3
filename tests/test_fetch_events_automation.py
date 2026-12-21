@@ -9,8 +9,12 @@ from flexmeasures.data.services.automations import create_automation, run_automa
 from rq.job import Job
 
 from flexmeasures_openadr3.automations import (
+    EXPORT_SENSOR_KEY,
     FETCH_EVENTS_AUTOMATION,
     FETCH_EVENTS_AUTOMATION_TYPE,
+    IMPORT_SENSOR_KEY,
+    TARGETS_KEY,
+    FetchEventsConfig,
     OpenADREventFetcher,
 )
 from flexmeasures_openadr3.models.forms import VenSensorConfigPostValues
@@ -40,6 +44,38 @@ def test_running_polling_schedule_queues_ingestion_job(
     assert job.origin == "ingestion"
     assert job.meta["trigger"] == {"origin": "automation", "automation_id": automation.id}
     assert job.kwargs["data_source_id"] == automation.generator_id
+
+
+def test_fetch_events_config_round_trips_through_stored_json(created_ven_client_with_schedule: VenClient) -> None:
+    """A fetch configuration stores its sensors by id, leaves out a limit type it does not fetch, and reads back the same."""
+    schedule = created_ven_client_with_schedule.sensor_configs[0]
+    config = FetchEventsConfig(targets=["target-a"], import_sensor=schedule.import_sensor)
+
+    stored = config.to_json()
+
+    assert stored == {TARGETS_KEY: ["target-a"], IMPORT_SENSOR_KEY: schedule.import_sensor.id}
+    assert FetchEventsConfig.from_json(stored) == config
+
+
+def test_fetch_events_config_from_json_leaves_out_missing_sensor(created_ven_client_with_schedule: VenClient) -> None:
+    """A stored configuration referring to a sensor that no longer exists still reads, without that sensor."""
+    schedule = created_ven_client_with_schedule.sensor_configs[0]
+
+    config = FetchEventsConfig.from_json({TARGETS_KEY: [], IMPORT_SENSOR_KEY: schedule.import_sensor.id, EXPORT_SENSOR_KEY: 999_999})
+
+    assert config.import_sensor is schedule.import_sensor
+    assert config.export_sensor is None
+
+
+def test_fetcher_reads_its_loaded_config(created_ven_client_with_schedule: VenClient) -> None:
+    """The fetcher exposes its loaded configuration typed, with sensors resolved."""
+    schedule = created_ven_client_with_schedule.sensor_configs[0]
+    stored = FetchEventsConfig(targets=["target-a"], import_sensor=schedule.import_sensor, export_sensor=schedule.export_sensor).to_json()
+
+    fetcher = OpenADREventFetcher(config=stored)
+
+    assert fetcher.fetch_config == FetchEventsConfig(targets=["target-a"], import_sensor=schedule.import_sensor, export_sensor=schedule.export_sensor)
+    assert fetcher.output_sensors == [schedule.import_sensor, schedule.export_sensor]
 
 
 def test_fetch_events_automation_requires_a_sensor(created_ven_client: VenClient) -> None:

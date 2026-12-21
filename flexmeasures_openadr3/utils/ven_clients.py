@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import functools
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from flask_login import current_user
 from flexmeasures.data import db
@@ -23,6 +23,7 @@ from sqlalchemy import select
 from flexmeasures_openadr3.automations import (
     FETCH_EVENTS_AUTOMATION,
     FETCH_EVENTS_AUTOMATION_TYPE,
+    FetchEventsConfig,
     OpenADREventFetcher,
 )
 from flexmeasures_openadr3.models.storage import (
@@ -103,14 +104,12 @@ class VenSensorConfig:
     @classmethod
     def from_automation(cls, automation: Automation) -> VenSensorConfig:
         """Build a polling schedule from its automation and the configuration stored on the automation's data source."""
-        config = automation.generator.attributes.get("data_generator", {}).get("config", {})
-        import_sensor_id = config.get("import-sensor")
-        export_sensor_id = config.get("export-sensor")
+        config = FetchEventsConfig.from_json(_stored_fetch_config(automation))
         return cls(
             automation=automation,
-            targets=[str(target) for target in config.get("targets", [])],
-            import_sensor=db.session.get(Sensor, import_sensor_id) if import_sensor_id is not None else None,
-            export_sensor=db.session.get(Sensor, export_sensor_id) if export_sensor_id is not None else None,
+            targets=config.targets,
+            import_sensor=config.import_sensor,
+            export_sensor=config.export_sensor,
         )
 
 
@@ -183,24 +182,24 @@ class VenClient:
         )
 
 
-def _fetch_events_config(targets: list[str], sensors: VenSensorPair) -> dict[str, object]:
-    """Serialize what a polling schedule fetches into the configuration of its automation."""
-    config: dict[str, object] = {"targets": list(targets)}
-    if sensors.import_sensor is not None:
-        config["import-sensor"] = sensors.import_sensor.id
-    if sensors.export_sensor is not None:
-        config["export-sensor"] = sensors.export_sensor.id
-    return config
+def _fetch_events_config(targets: list[str], sensors: VenSensorPair) -> FetchEventsConfig:
+    """What a polling schedule fetches, from its targets and the sensors it records on."""
+    return FetchEventsConfig(targets=list(targets), import_sensor=sensors.import_sensor, export_sensor=sensors.export_sensor)
 
 
-def _fetch_events_source(asset: GenericAsset, config: dict[str, object]) -> DataSource:
+def _stored_fetch_config(automation: Automation) -> dict[str, Any]:
+    """Return the fetch configuration as stored on the automation's data source."""
+    return dict(automation.generator.attributes.get("data_generator", {}).get("config", {}))
+
+
+def _fetch_events_source(asset: GenericAsset, config: FetchEventsConfig) -> DataSource:
     """
     Get or create the data source holding a fetch configuration, as FlexMeasures does when creating the automation.
 
     FlexMeasures cannot change an automation's configuration in place, so changing what a
     polling schedule fetches hands its automation the data source of the new configuration.
     """
-    generator = OpenADREventFetcher(config=config)
+    generator = OpenADREventFetcher(config=config.to_json())
     validate_output_scope(asset.id, generator.output_sensors)
     if current_user and not current_user.is_anonymous:
         check_sensor_access(input_sensors=[], output_sensors=generator.output_sensors)
@@ -311,7 +310,7 @@ class VenClientRepository:
             cronstr=form_data.cronstr,
             timezone=form_data.timezone,
             automation_type=FETCH_EVENTS_AUTOMATION_TYPE,
-            config=_fetch_events_config(form_data.targets, sensors),
+            config=_fetch_events_config(form_data.targets, sensors).to_json(),
             origin=AUTOMATION_ORIGIN,
             check_permissions=True,
         )
@@ -349,11 +348,11 @@ class VenClientRepository:
             origin=AUTOMATION_ORIGIN,
         )
         config = _fetch_events_config(form_data.targets, sensors)
-        if config != automation.generator.attributes.get("data_generator", {}).get("config"):
+        if config.to_json() != _stored_fetch_config(automation):
             automation.generator = _fetch_events_source(ven_client.asset, config)
             AssetAuditLog.add_record(
                 ven_client.asset,
-                f"Updated automation '{automation.name}' ({automation.id}): fetch configuration → {config}. Via {AUTOMATION_ORIGIN}.",
+                f"Updated automation '{automation.name}' ({automation.id}): fetch configuration → {config.to_json()}. Via {AUTOMATION_ORIGIN}.",
             )
         db.session.flush()
 
