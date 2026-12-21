@@ -332,7 +332,7 @@ class VenClientRepository:
             msg = f"Sensor config with name '{config_name}' not found."
             raise ValueError(msg)
 
-        # Keep recording on the sensors the schedule already has, also when it is renamed.
+        # Keep recording on the sensors the schedule already has, renaming them along with the schedule.
         sensors = self._sensors.ensure_sensors_for_config(
             ven_client.asset,
             form_data.name,

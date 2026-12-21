@@ -254,17 +254,34 @@ class VenSensorRepository:
         fetch_export_capacity_limits: bool,
         existing: VenSensorPair | None = None,
     ) -> VenSensorPair:
-        """Get or create the sensors required by a config, preferring the sensors it already records on."""
+        """
+        Get or create the sensors required by a config, preferring the sensors it already records on.
+
+        Sensors it already records on are renamed after the config if it was renamed, so that a new
+        config taking the old name does not pick up (and, on its deletion, delete) these sensors.
+        """
         existing = existing or VenSensorPair(import_sensor=None, export_sensor=None)
         import_sensor = None
         export_sensor = None
 
         if fetch_import_capacity_limits:
-            import_sensor = existing.import_sensor or self.get_or_create_sensor(self.import_sensor_name(config_name), asset)
+            import_sensor = self._sensor_named(existing.import_sensor, self.import_sensor_name(config_name), asset)
         if fetch_export_capacity_limits:
-            export_sensor = existing.export_sensor or self.get_or_create_sensor(self.export_sensor_name(config_name), asset)
+            export_sensor = self._sensor_named(existing.export_sensor, self.export_sensor_name(config_name), asset)
 
         return VenSensorPair(import_sensor=import_sensor, export_sensor=export_sensor)
+
+    def _sensor_named(self, sensor: Sensor | None, sensor_name: str, asset: GenericAsset) -> Sensor:
+        """Return the given sensor renamed to sensor_name, or get or create a sensor by that name if none is given."""
+        if sensor is None:
+            return self.get_or_create_sensor(sensor_name, asset)
+        if sensor.name != sensor_name:
+            if self.find_sensor(sensor_name, asset) is not None:
+                msg = f"Cannot rename sensor '{sensor.name}' to '{sensor_name}': asset '{asset.name}' already has a sensor by that name."
+                raise ValueError(msg)
+            AssetAuditLog.add_record(asset, f"Renamed sensor '{sensor.name}': {sensor.id} to '{sensor_name}'.")
+            sensor.name = sensor_name
+        return sensor
 
     def delete_sensors_for_config(self, asset: GenericAsset, config_name: str, sensors: VenSensorPair) -> None:
         """Delete the sensors a config records on, and any import and export sensors still named after it."""

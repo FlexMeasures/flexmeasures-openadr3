@@ -214,8 +214,39 @@ def test_update_sensor_config_updates_automation_and_keeps_sensors(
     assert config.targets == ["target-c"]
     assert config.import_sensor is not None
     assert config.import_sensor.id == import_sensor_id
+    assert config.import_sensor.name == f"{IMPORT_CAPACITY_LIMIT_SENSOR_NAME}-renamed-poll"
     assert config.export_sensor is None
     assert config.automation.generator_id != original_source_id
+
+
+def test_deleting_new_schedule_under_old_name_keeps_renamed_schedules_sensors(
+    fresh_db: SQLAlchemy,
+    created_ven_client_with_schedule: VenClient,
+    ven_client_repository: VenClientRepository,
+    sample_sensor_config_form_data: VenSensorConfigFormData,
+) -> None:
+    """A new schedule taking a renamed schedule's old name gets its own sensors, so deleting it leaves the renamed schedule's sensors alone."""
+    old_name = sample_sensor_config_form_data.name
+    original = created_ven_client_with_schedule.get_sensor_config(old_name)
+    assert original is not None
+    renamed_sensor_ids = {original.import_sensor.id, original.export_sensor.id}
+
+    ven_client_repository.update_sensor_config(
+        created_ven_client_with_schedule,
+        old_name,
+        sample_sensor_config_form_data.model_copy(update={"name": "renamed-poll"}),
+    )
+    new_config = ven_client_repository.append_sensor_config(created_ven_client_with_schedule, sample_sensor_config_form_data)
+    assert {new_config.import_sensor.id, new_config.export_sensor.id}.isdisjoint(renamed_sensor_ids)
+
+    ven_client_repository.delete_sensor_config(created_ven_client_with_schedule, old_name)
+    fresh_db.session.commit()
+
+    reloaded = ven_client_repository.find_by_id(created_ven_client_with_schedule.id)
+    assert reloaded is not None
+    renamed = reloaded.get_sensor_config("renamed-poll")
+    assert renamed is not None
+    assert {renamed.import_sensor.id, renamed.export_sensor.id} == renamed_sensor_ids
 
 
 def test_update_sensor_config_without_fetch_changes_keeps_data_source(
