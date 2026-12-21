@@ -21,6 +21,7 @@ from flexmeasures.data.services.automations import run_automation
 from rq.job import Job
 from settings import POLLING_SCHEDULE_NAME, VEN_CLIENT_NAME
 
+from flexmeasures_openadr3.automations import FetchJobOutput
 from flexmeasures_openadr3.utils.ven_clients import VenClientRepository
 
 JOB_WAIT_SECONDS = 120
@@ -71,7 +72,7 @@ def main() -> None:
             job.refresh()
 
         if job.is_finished:
-            saved = ", ".join(f"{row['n_rows']} on sensor {row['sensor_id']}" for row in job.return_value()) or "nothing new"
+            saved = ", ".join(f"{output.num_recorded_beliefs} on sensor {output.sensor_id}" for output in FetchJobOutput.list_from_job(job)) or "nothing new"
             print(f"Fetch complete: saved {saved}.")
         elif job.is_failed:
             print(f"Fetch failed:\n{job.latest_result().exc_string}", file=sys.stderr)

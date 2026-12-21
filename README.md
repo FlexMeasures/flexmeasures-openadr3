@@ -2,7 +2,7 @@
 
 FlexMeasures plugin that connects to an **OpenADR 3 Virtual Top Node (VTN)** as a **Virtual End Node (VEN)** and ingests demand-response capacity signals into FlexMeasures time-series sensors.
 
-Requires FlexMeasures **≥ v1.1.0** (currently its `main` branch, as plugin-defined automations are not in a release yet) and Python **≥ 3.12**.
+Requires FlexMeasures **≥ v1.1.0** (which introduced plugin-defined automations) and Python **≥ 3.12**.
 
 ## What is OpenADR?
 
