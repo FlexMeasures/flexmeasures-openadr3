@@ -75,7 +75,10 @@ def main() -> None:
             saved = ", ".join(f"{output.num_recorded_beliefs} on sensor {output.sensor_id}" for output in FetchJobOutput.list_from_job(job)) or "nothing new"
             print(f"Fetch complete: saved {saved}.")
         elif job.is_failed:
-            print(f"Fetch failed:\n{job.latest_result().exc_string}", file=sys.stderr)
+            # latest_result() is None when RQ has no result stored for the job.
+            result = job.latest_result()
+            details = result.exc_string if result is not None else "no details kept, check the `worker` logs."
+            print(f"Fetch failed:\n{details}", file=sys.stderr)
             raise SystemExit(1)
         else:
             print(f"Job still {job.get_status()} after {JOB_WAIT_SECONDS}s — is the `worker` service up?", file=sys.stderr)
