@@ -1042,7 +1042,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/14/c7/2531aca6ab7baa377
 
 [[package]]
 name = "flask-security-too"
-version = "5.8.2"
+version = "5.9.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "email-validator" },
@@ -1054,9 +1054,9 @@ dependencies = [
     { name = "markupsafe" },
     { name = "wtforms" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/96/ad/3e9120b7fe5ac82aa4cd2926913ead138679af6f2b5bd09466bd0f80d6bd/flask_security_too-5.8.2.tar.gz", hash = "sha256:b4ad7448a83679a9c255700bd28979c685e66f89dd7c2eca7de8f4a52e5bd89f", size = 752712, upload-time = "2026-08-12T00:23:56.512Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8a/9f/4cbf16d6b84ab7b4b57bf6787ff45ee2bd1f4e1d55a234b74906d96cceb9/flask_security_too-5.9.4.tar.gz", hash = "sha256:8acd654a0faa1bcc067f13b170f09576034c71490168a875557c747cd0f84070", size = 803945, upload-time = "2026-12-04T20:10:29.028Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/7a/d0553b193d8dcb9f4969012a24edc8461ef8c5da524afbbe7abc1a05ec27/flask_security_too-5.8.2-py3-none-any.whl", hash = "sha256:fb4b97e6161660681ed264ba2fc10faba49580d2da4331d5156ab35004d66086", size = 493118, upload-time = "2026-08-12T00:23:55.044Z" },
+    { url = "https://files.pythonhosted.org/packages/92/17/f04f6658923220e5b81750238fd2235ceba53e7ed6ed32c26d8fccd6057b/flask_security_too-5.9.4-py3-none-any.whl", hash = "sha256:4a1f9c439211691e362bd167ee8578f8c7cd0e456c11ac941fd0915c8b2bcdf2", size = 516409, upload-time = "2026-12-04T20:10:26.978Z" },
 ]
 
 [package.optional-dependencies]
@@ -1127,7 +1127,7 @@ wheels = [
 
 [[package]]
 name = "flexmeasures"
-version = "1.1.4"
+version = "1.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "altair" },
@@ -1201,9 +1201,9 @@ dependencies = [
     { name = "workalendar" },
     { name = "xlrd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/28/0f/15e43f23892b20e4b508965f4678b32f4956ba6f8c86c0cf0913cfcfcf15/flexmeasures-1.1.4.tar.gz", hash = "sha256:23ef1f2d9e8b74c9dfcd9b9799aa2f45752e47a47ea2756d7a8e8b3aaab74e1a", size = 3273588, upload-time = "2026-12-14T23:45:15.33Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/02/6c/a2c89025027cb809a463b1de671fe855dd04f7647ad98f90c15a89cc44ff/flexmeasures-1.2.1.tar.gz", hash = "sha256:bfc66c30ba335543595037d900f2f778ee400b6a21c93735c13a4352db5e9f01", size = 3992433, upload-time = "2026-12-21T21:25:28.529Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/d2/e452046b9296d1b5dc741a8a3126c8e09a9ea409499f55bef2e87e22d5f1/flexmeasures-1.1.4-py3-none-any.whl", hash = "sha256:2d3de744839e04dad79686e844b580a8e86e929b3f10de0404ac9c6e8a27735e", size = 3022633, upload-time = "2026-12-14T23:45:13.194Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/97/7c7fe28168c6481fbe0d46383f0bf801a06ee8f602739ed35a0e1079e131/flexmeasures-1.2.1-py3-none-any.whl", hash = "sha256:1fbae97b497b5674c13088344cc0733ed8e12eeff0aa00b5b0fa3ceab82ab407", size = 3711410, upload-time = "2026-12-21T21:25:26.35Z" },
 ]
 
 [[package]]
@@ -1237,7 +1237,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "flexmeasures", specifier = ">=1.1.0" },
+    { name = "flexmeasures", specifier = ">=1.2.0" },
     { name = "openadr3-client", specifier = ">=2.1.0" },
 ]
 
@@ -2424,19 +2424,6 @@ wheels = [
 ]
 
 [[package]]
-name = "properscoring"
-version = "0.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy" },
-    { name = "scipy" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/38/ac/513d2c8653ab6bc66c4502372e6e4e20ce6a136cde4c1ba9908ec36e34c1/properscoring-0.1.tar.gz", hash = "sha256:b0cc4963cc218b728d6c5f77b3259c8f835ae00e32e82678cdf6936049b93961", size = 17848, upload-time = "2015-11-12T19:54:29.615Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0a/ff/51706ba1a029d0f2df0322543793d3bf1383de9dc567d23886144cb21bef/properscoring-0.1-py2.py3-none-any.whl", hash = "sha256:f84d5b06c13549d0171ce52ad7b45c6f5726ac44b733d24af5c60654cbb821dc", size = 23427, upload-time = "2015-11-12T19:54:24.578Z" },
-]
-
-[[package]]
 name = "psutil"
 version = "7.2.2"
 source = { registry = "https://pypi.org/simple" }
@@ -3418,24 +3405,23 @@ wheels = [
 
 [[package]]
 name = "timely-beliefs"
-version = "4.4.1"
+version = "5.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "importlib-metadata" },
     { name = "isodate" },
     { name = "numpy" },
     { name = "openturns" },
+    { name = "packaging" },
     { name = "pandas" },
-    { name = "properscoring" },
     { name = "psycopg", extra = ["binary"] },
     { name = "psycopg2-binary" },
     { name = "pytz" },
-    { name = "scipy" },
     { name = "sqlalchemy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9f/57/769d59116d85f6ebf953b31b78ce1496bf8b539fbf2f33a410a5404eb2f9/timely_beliefs-4.4.1.tar.gz", hash = "sha256:47a85e43992efc96b097344ecb208f92224b26817c28413370da99add36288b3", size = 816807, upload-time = "2026-09-25T20:36:46.451Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/30/b4b5dc8f0fa99282801f741cd0b7835bc6e94303087138118dcd71247665/timely_beliefs-5.0.1.tar.gz", hash = "sha256:2988fb2acf74d69807669b06e7b7b816038a8c0de1826494fe594eb8e46c8f28", size = 848690, upload-time = "2026-12-11T10:52:03.401Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/7b/1a70b376ce9dd5a6e7a11b7a59d45f041c1668ce3774bcbe1b6a6a605b20/timely_beliefs-4.4.1-py2.py3-none-any.whl", hash = "sha256:af3cbeb677450d2c23fb64f122d28b3f1fb22742d92a41613fd8170824bcf1f1", size = 829091, upload-time = "2026-09-25T20:36:44.295Z" },
+    { url = "https://files.pythonhosted.org/packages/35/1c/23b951d03f6fa60e3a452edd2dd00dda43925e1bc21476629098c3a060fc/timely_beliefs-5.0.1-py2.py3-none-any.whl", hash = "sha256:ea1e1cf73bf10cb71541fbb73bea1c0add662f0a301ab58a769238976334e84f", size = 863456, upload-time = "2026-12-11T10:52:01.635Z" },
 ]
 
 [[package]]
@@ -3661,15 +3647,16 @@ wheels = [
 
 [[package]]
 name = "uniplot"
-version = "0.23.2"
+version = "0.25.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "readchar" },
+    { name = "tzdata" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/08/d5/2dcb3aa0aec2539564b5c8d98e2d03572332aa31c130cb4e23cb4a0203ab/uniplot-0.23.2.tar.gz", hash = "sha256:0fc57fce77cbeb6b02956c6097132cd81028538de645401e1534eb3699ff637f", size = 44628, upload-time = "2026-07-12T12:29:01.332Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f1/fb/782ba9eb3c3c5c0021b71d06bc7c102b22420ee587ceaa97f76a43d51d80/uniplot-0.25.0.tar.gz", hash = "sha256:51da654ab9fb0dfc3c0fcad39e10030a5ed2436a58ff476422ca3b60936e7487", size = 59476, upload-time = "2026-11-22T14:40:22.183Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/83/ff68de5ee36109c36ea136a74d45567ee1c9b594e9af7c4fce25c2223654/uniplot-0.23.2-py3-none-any.whl", hash = "sha256:4a2be9d7adbc57adfd364645e5ffc22f859ba7141e88da925676d73db5665b1c", size = 44949, upload-time = "2026-07-12T12:28:59.87Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/b5/ef318b3c312e8597dfb4d615e7efa24906cdda0f1ff70c6dfce57e0881ee/uniplot-0.25.0-py3-none-any.whl", hash = "sha256:4e941cda1e1f567b5ecd6cd9bfe04bdcbe45db3c204bd30c8a39c4f0e71f70fc", size = 58902, upload-time = "2026-11-22T14:40:21.131Z" },
 ]
 
 [[package]]

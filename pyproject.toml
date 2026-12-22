@@ -23,7 +23,7 @@ classifiers = [
 ]
 version = "2.0"
 dependencies = [
-    "flexmeasures>=1.1.0", # introduces plugin-defined automations
+    "flexmeasures>=1.2.0", # lets an automation's config change
     "openadr3-client>=2.1.0",
 ]
 
