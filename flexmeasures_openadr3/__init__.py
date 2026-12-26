@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import warnings
 from dataclasses import dataclass
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as pkg_version
 
 from flask import Blueprint
 from flask.blueprints import BlueprintSetupState
-from importlib_metadata import PackageNotFoundError
-from importlib_metadata import version as pkg_version
 from packaging.version import Version
 
 from flexmeasures_openadr3.cli import oadr3_run_cron_scheduler
